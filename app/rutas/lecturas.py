@@ -33,7 +33,10 @@ def en_utc(fecha: datetime | None) -> datetime | None:
         return None
     if fecha.tzinfo is None:
         return fecha.replace(tzinfo=timezone.utc)
-    return fecha.astimezone(timezone.utc)
+    try:
+        return fecha.astimezone(timezone.utc)
+    except OverflowError:
+        raise HTTPException(422, "Fecha fuera de rango") from None
 
 
 @router.post("", response_model=Lectura, status_code=201, responses=errores(401, 403),

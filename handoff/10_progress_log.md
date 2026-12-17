@@ -128,5 +128,16 @@ alone is finished and pushed. What remains:
 - **Not verified:** neither sketch has run yet. Wokwi compiles with its own copy of the ESP32 core, which may
   be a different version from 4.0.0.
 
+### Self-review after the build
+- Checked that the API refuses to start with an example value, a short secret or an invalid setting.
+- Probed inputs the collection does not cover: a huge `id` (404), numbers sent as text or as true/false (422),
+  `null` in a correction (422), a body that is not an object (422).
+- **Found and fixed one defect:** a `desde`/`hasta` filter at the edge of the calendar with a time-zone offset
+  (year 1 or year 9999) answered 500. It now answers 422 "Fecha fuera de rango" (`en_utc` in
+  `app/rutas/lecturas.py`).
+- `firmware/wokwi/libraries.txt` now pins the library versions used in the compile check
+  (`DHT sensor library for ESPx@1.19`, `ArduinoJson@7.4.3`).
+- **Final Newman run on the final code:** 31 requests, 71 assertions, 0 failed.
+
 ### Still to do
 See "Next step" at the top.
