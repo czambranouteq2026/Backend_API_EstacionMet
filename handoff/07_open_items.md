@@ -1,7 +1,8 @@
 # 07. Open items
 
-These were the small choices the discovery rounds didn't cover. **O1–O12 were answered on 2026-12-17**
-(session 2); the verbatim answers are in `04_decisions_log.md`, rounds 5–8. Only O13 and O14 are still open.
+These were the small choices the discovery rounds didn't cover. **O1–O14 were answered on 2026-12-17**
+(session 2); the verbatim answers are in `04_decisions_log.md`, rounds 5–9. Only one part of O14 is still
+open: what gets handed in.
 
 Per the user's rules, **ask; don't decide silently**. Use AskUserQuestion rounds of ≤4, recommended option
 first, last option "Let me type my own answer". Tick each item and copy the answer into `04_decisions_log.md`.
@@ -31,8 +32,10 @@ first, last option "Let me type my own answer". Tick each item and copy the answ
 - [x] **O11 Device ids.** **The physical board is its own device, `ESP32-05` (R7-4).**
 - [x] **O12 Compile check.** **Yes (R8-3):** arduino-cli + the ESP32 core on the laptop, both sketches compiled.
 
-## At the end (still open)
-- [ ] **O13 Partner access.** Add the partner (Valentina) as a collaborator on the fork? This needs her GitHub
-  username and is outward-facing, so ask first.
-- [ ] **O14 Delivery.** The branch is pushed as work progresses. Open a PR into the fork's `main` or merge
-  directly? What gets handed in (repo link, Postman export, screenshots of serial / Postman / Workbench)?
+## At the end
+- [x] **O13 Partner access.** **Yes (R9-3).** The partner's GitHub account was invited as a collaborator with
+  write access on 2026-12-17; the invitation is pending until she accepts.
+- [x] **O14 Delivery, first half.** **Pull request inside the fork (R9-4):** pull request 1, `sem5-mysql-jwt`
+  into `main`. The user merges it himself.
+- [ ] **O14 Delivery, second half (still open).** What gets handed in: repo link, Postman export, screenshots
+  of the serial monitor / Postman / Workbench?

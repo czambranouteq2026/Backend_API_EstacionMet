@@ -50,7 +50,7 @@ winget install Oracle.MySQLWorkbench
 ### 2. Obtener el proyecto
 
 ```powershell
-git clone -b sem5-mysql-jwt https://github.com/danieleorozco/Backend_API_EstacionMet.git
+git clone https://github.com/danieleorozco/Backend_API_EstacionMet.git
 cd Backend_API_EstacionMet
 ```
 

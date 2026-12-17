@@ -5,16 +5,22 @@ what comes next. Update it after every build step, then commit, push, and mirror
 
 ## Next step
 
-**Step 10 of the build plan: the Wokwi demo, which needs the user at the browser.** Everything Claude can do
-alone is finished and pushed. What remains:
+**Step 10 of the build plan: the Wokwi demo, which needs the user at the browser.** The user chose to do it
+**later** (decision R9-1). Everything Claude can do alone is finished and pushed. What remains:
 
 1. **Wokwi run (user + Claude):** set `TOKEN_EXPIRA_MINUTOS=2`, start the API and the Cloudflare tunnel, paste
    the tunnel address and the `ESP32-01` key into the Wokwi editor, record ≥10 readings, then compare the serial
    monitor, `GET /api/lecturas?limit=10` and the Workbench query. Steps are in the README ("Simulación en Wokwi").
+   The readings table was emptied for this (decision R9-2); don't run the Postman collection just before the
+   demo unless two extra rows are acceptable.
 2. **Real board (user, when the hardware is ready):** register `ESP32-05`, fill in `secrets.h`, open the
    firewall, upload with Arduino IDE 2. Steps are in the README ("ESP32 físico").
-3. **Ask O13 and O14** (partner access; PR or merge, and what gets handed in). If the branch is merged into
-   `main`, remove `-b sem5-mysql-jwt` from the README's clone command.
+3. **Pull request 1** (https://github.com/danieleorozco/Backend_API_EstacionMet/pull/1, `sem5-mysql-jwt` into
+   the fork's `main`) is open. **The user merges it himself.** New commits pushed to the branch join it.
+4. **Still to ask:** what gets handed in (second half of O14).
+
+The API is **not running** and **no tunnel is open**. To start the API: `python -m uvicorn main:app` from the
+clone with `.venv` active.
 
 ## Step status
 
@@ -30,9 +36,9 @@ alone is finished and pushed. What remains:
 | 7 | Bring up MySQL and smoke test | **Done** 2026-12-17 | Passed |
 | 8 | Postman collection + Newman run | **Done** 2026-12-17 | 31 requests, 71 assertions, 0 failures |
 | 9 | Firmware (two sketches) + compile check | **Done** 2026-12-17 | Both compile for `esp32:esp32:esp32`. **Not yet run** in Wokwi or on a board |
-| 10 | Wokwi demo | **Waiting for the user** | |
+| 10 | Wokwi demo | **Waiting for the user** | He chose "later" (R9-1) |
 | 11 | Real board | **Waiting for the hardware** | `ESP32-05` is not registered yet |
-| 12 | Deliver | Open | O13 and O14 still to ask |
+| 12 | Deliver | **Partly done** 2026-12-17 | Pull request 1 open in the fork; partner invited; "what gets handed in" still open |
 
 ## State of the laptop (SP-HP-LT92) after session 2
 
@@ -46,7 +52,7 @@ alone is finished and pushed. What remains:
 - **Demo devices** `ESP32-01` to `ESP32-04` are registered. Their keys and an expired token are in
   `postman\EstacionMet.local.postman_environment.json` (git-ignored). `ESP32-05` (the physical board) is **not**
   registered yet.
-- `datos_sensores` holds a few test rows from the smoke test and the Newman run (ESP32-01 and ESP32-02).
+- `datos_sensores` is **empty** (the 5 test rows were deleted on the user's instruction, R9-2); the next `id` is 6.
 - Virtual environment: `.venv` in the clone (Python 3.14.3).
 - Arduino CLI has the ESP32 core 4.0.0, ArduinoJson 7.4.3 and DHT sensor library for ESPx 1.19.
 - New tools are on PATH only in terminals opened after the installs.
@@ -138,6 +144,14 @@ alone is finished and pushed. What remains:
 - `firmware/wokwi/libraries.txt` now pins the library versions used in the compile check
   (`DHT sensor library for ESPx@1.19`, `ArduinoJson@7.4.3`).
 - **Final Newman run on the final code:** 31 requests, 71 assertions, 0 failed.
+
+### Delivery steps (round 9)
+- Stopped the API Claude had started. Deleted the 5 test rows.
+- Invited the partner's GitHub account as a collaborator with write access (pending her acceptance).
+- Opened pull request 1 inside the fork. Checked that the instructor's repository has no pull requests from this
+  work.
+- The README's clone command is now a plain `git clone`, which is right once the pull request is merged. Until
+  then a plain clone gets the old `main`, so use `git clone -b sem5-mysql-jwt <url>`.
 
 ### Still to do
 See "Next step" at the top.

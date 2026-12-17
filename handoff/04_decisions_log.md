@@ -212,6 +212,32 @@ and keeps it only in a local file outside the repo. It never goes to GitHub or i
 - **Commit trailer** names the model actually doing the work in this session:
   `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>`.
 
-## Still open (end of project)
+## Round 9: after the build (same day)
 
-- **O13** partner access to the fork, **O14** delivery (PR or merge; what gets handed in).
+**R9-1 Wokwi run now?** *The next step is the Wokwi run, which needs you at wokwi.com in a browser. Starting it
+opens a temporary public Cloudflare address to the API on this laptop.*
+Options: Yes, set it up now / Later / Let me type my own answer.
+**Answer:** "Later". The API Claude had started was stopped. Nothing is exposed; no tunnel has been opened.
+
+**R9-2 Test rows.** *The readings table holds 5 test rows from my smoke test and the Postman runs. Should I
+delete them before the Wokwi run?*
+Options: Delete them (Recommended) / Keep them / Let me type my own answer.
+**Answer:** "Delete them (Recommended)". Done as root with `DELETE FROM estacion_met.datos_sensores;`. The
+table is empty, the next `id` is 6, and the devices and keys are untouched. (Running the Postman collection
+again will add two new rows.)
+
+**R9-3 Partner access (O13).** Options: Not now (Recommended) / Yes, add her / Let me type my own answer.
+**Answer (typed):** yes, add her, followed by her GitHub username. The username is left out of this file
+because the folder is public; it can be read with `gh api repos/danieleorozco/Backend_API_EstacionMet/invitations`
+or `.../collaborators`. Invited as a collaborator with write access; the invitation is pending until she
+accepts it.
+
+**R9-4 Delivery (O14).** Options: Pull request in your fork (Recommended) / Merge into main now / Leave it on
+the branch / Let me type my own answer.
+**Answer:** "Pull request in your fork (Recommended)". Pull request 1 is open inside the fork, from
+`sem5-mysql-jwt` into `main`. **The user reviews and merges it himself; Claude does not merge it.**
+
+## Still open
+
+- **What gets handed in** (the second half of O14): repo link, Postman export, screenshots of the serial
+  monitor / Postman / Workbench? Not answered yet.
