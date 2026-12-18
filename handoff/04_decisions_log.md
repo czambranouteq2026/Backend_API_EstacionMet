@@ -237,6 +237,33 @@ the branch / Let me type my own answer.
 **Answer:** "Pull request in your fork (Recommended)". Pull request 1 is open inside the fork, from
 `sem5-mysql-jwt` into `main`. **The user reviews and merges it himself; Claude does not merge it.**
 
+## Round 10: the real board changes (same day)
+
+**User instruction** (verbatim, except that the Wi-Fi name and password he gave are left out because this
+folder is public): "My partner will be the one running all of the code using the real ESP32 which she has
+connected and plugged into her macbook. Consider that her wifi network name is [given in chat] and the password
+is [given in chat]. Also, the sensor that she will be using is actually a BME280 sensor, so the code will need
+to be adapted to these specs. Lastly, give me the steps for how she should run this whole process with the real
+ESP32 on her macbook in this chat at the end."
+
+This **replaces R2-4 (DHT22) for the physical board**. What follows from it:
+- `firmware/esp32_real/` reads a **BME280 over I2C**. Step 11 (the real board) is now done **by the partner on
+  her MacBook**, with her own MySQL, `.env` and registered devices.
+- Her Wi-Fi name and password go **only** into her local, git-ignored `secrets.h`. They are not in the repo or
+  in these notes.
+- Defaults Claude stated to the user without asking: wiring on the ESP32's standard I2C pins (SDA GPIO 21,
+  SCL GPIO 22); the sketch tries both BME280 addresses (0x76, 0x77); **the Wokwi sketch stays on the DHT22**.
+
+**R10-1 Pressure.** *The BME280 also measures air pressure, which the current design leaves out. Should the
+system store pressure too?*
+Options: No, temp and humidity only (Recommended) / Yes, add pressure / Let me type my own answer.
+**Answer:** "No, temp and humidity only (Recommended)". No change to the database, the API or the collection.
+
+**R10-2 Temperature limits.** *The API rejects temperatures above 80 °C because that was the DHT22's limit. The
+BME280 measures up to 85 °C. Which temperature limits should the API accept?*
+Options: -40 to 85 °C (Recommended) / Keep -40 to 80 °C / Let me type my own answer.
+**Answer:** "-40 to 85 °C (Recommended)". This replaces the −40…80 °C limit of R2-4. Humidity stays 0…100 %.
+
 ## Still open
 
 - **What gets handed in** (the second half of O14): repo link, Postman export, screenshots of the serial
